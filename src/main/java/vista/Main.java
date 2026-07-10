@@ -15,7 +15,7 @@ public class Main {
 //        p.setCapital("Quito");
 //        p.setNombre("Ecuador");
 //     //OBJETO O INSTANCIA DE DIRECCION
-//        DIreccion d=new DIreccion();
+//        DIreccion d=new Direccion();
 //        d.setCalle("Bolívar");
 //        d.setCiudad("Ibarra");
 //        d.setCoDpostal(100100);
@@ -60,8 +60,10 @@ public class Main {
 //        JOptionPane.showMessageDialog(null, e.toString());
 //        System.out.println(e.toString());
 
-        // ConexionBDD prueba = new ConexionBDD();
-        // prueba.conectar ();
+         //TESTING DE LA CONEXIÓN
+        //ConexionBDD prueba=new ConexionBDD();
+        //prueba.conectar();
+        //
         
 
 //        Pais p = new Pais();
