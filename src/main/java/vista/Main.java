@@ -1,76 +1,75 @@
 package vista;
 
 import com.mycompany.practicaarquitectura.modelo.Pais;
-import com.mycompany.practicaarquitectura.modelo.Direccion;
-import com.mycompany.practicaarquitectura.modelo.Persona;
+import java.util.ArrayList;
+
+import javax.swing.JOptionPane;
+
 import controlador.ConexionBDD;
 import controlador.paisControlador;
 import javax.swing.JOptionPane;
 
 public class Main {
 
-    public static void main(String[] args) {
-        // Objeto Pais
-//        Pais p = new Pais();
-//        p.setCapital("Quito");
-//        p.setNombre("Ecuador");
-//     //OBJETO O INSTANCIA DE DIRECCION
-//        DIreccion d=new Direccion();
-//        d.setCalle("Bolívar");
-//        d.setCiudad("Ibarra");
-//        d.setCoDpostal(100100);
-//        d.setPais(p);
-//        System.out.println(d.toString());
-
+    public static void main(String[] args) { 
+        //Objeto Pais
+        //Pais p = new Pais();
         paisControlador controlador = new paisControlador();
-        controlador.imprimirPaises();
-    }
+//        p.setNombre(JOptionPane.showInputDialog("Ingrese el nombre del País"));
+//        p.setCapital(JOptionPane.showInputDialog("Ingrese el nombre de la capital"));
+//        controlador.insertarPais(p);
+//        ArrayList<String[]> lista = controlador.obtenerPaises();
+//        Object[] opciones = new Object[lista.size()];
 //        
+//        for (int i = 0; i < lista.size(); i++) {
+//            opciones[i] = lista.get(i)[1]; // nombre del país
+//        }
+//        for (String[] pais : lista) {
+//            System.out.println(
+//                    pais[1]);
+//        }
+//        String paisSeleccionado = (String)  JOptionPane.showInputDialog(null,"Escoja su país","PAÍSES",JOptionPane.QUESTION_MESSAGE,null,opciones,opciones[0]);
+//        System.out.println("Seleccionó: " + paisSeleccionado);
+       //controlador.imprimirPaises();
+        
+        //actualizar pais
+        controlador.actualizarPais();
+        
+        //inhabilitar pais
+        //controlador.inhabilitarPais();
+//        
+        
 //        // Estudiante
-//        Estudiante e = new Estudiante();
-//        e.setNombre(JOptionPane.showInputDialog("Ingrese su Nombre"));
-//        e.setApellido(JOptionPane.showInputDialog("Ingrese su apellido"));
-//        int cedula = 0;
+//        Estudiante e=new Estudiante();
+//        e.setNombre(JOptionPane.showInputDialog("ingrese su nombre : "));
+//        e.setApellido(JOptionPane.showInputDialog("ingrese su apellido : "));
+//        //pedir cedula hasta q sea correcta
 //        boolean cedulaValida = false;
 //        while (!cedulaValida) {
-//          try { String inputCedula = JOptionPane.showInputDialog("Ingrese su cedula");
-//           if (inputCedula == null) {
-//           break;}
-//                cedula = Integer.parseInt(inputCedula);
-//                if (e.validarCedulaEcuatoriana(inputCedula)) {
-//                    cedulaValida = true;} 
-//                else {JOptionPane.showMessageDialog(null, "La cedula ingresada no es valida en Ecuador.");}
-//    } 
-//          catch (NumberFormatException error) {JOptionPane.showMessageDialog(null, "Solo se permiten números.");
+//            String cedula = JOptionPane.showInputDialog("ingrese su cedula : ");
+//            try {
+//                e.setCedula(cedula);
+//                cedulaValida = true;
+//            } catch (CedException ex) {
+//                JOptionPane.showMessageDialog(null, ex.getMessage(), "Cédula inválida", JOptionPane.ERROR_MESSAGE);
 //            }
 //        }
-//        e.setCedula(cedula); 
-//        DIreccion dir = new DIreccion();
-//        dir.setCalle(JOptionPane.showInputDialog("Ingrese su direccion"));
-//        dir.setCiudad(JOptionPane.showInputDialog("Ingrese la Ciudad de residencia"));
 //        
-//        try {
-//            dir.setCoDpostal(Integer.parseInt(JOptionPane.showInputDialog("Ingrese su codigo postal")));
-//        } catch (NumberFormatException error) { JOptionPane.showMessageDialog(null, "Solo se permiten números.");
-//            dir.setCoDpostal(0);
-//        }
-//        
+//         //objeto direccion
+//        Direccion dir = new Direccion();
+//        dir.setCalle(JOptionPane.showInputDialog("ingrese su calle : "));
+//        dir.setCiudad(JOptionPane.showInputDialog("ingrese su ciudad : "));
+//        dir.setCoDpostal(Integer.parseInt(JOptionPane.showInputDialog("ingrese su codigo postal : ")));
 //        dir.setPais(p);
 //        e.setDireccion(dir);
-//        JOptionPane.showMessageDialog(null, e.toString());
 //        System.out.println(e.toString());
-
-         //TESTING DE LA CONEXIÓN
-        //ConexionBDD prueba=new ConexionBDD();
-        //prueba.conectar();
-        //
-        
-
-//        Pais p = new Pais();
-//        p.setCapital(JOptionPane.showInputDialog("Ingrese el capital del pais"));
-//        p.setNombre(JOptionPane.showInputDialog("Ingrese el nombbre de la capital"));
+//        JOptionPane.showMessageDialog(null, e.toString());
 //        
-//      PaisControlador pa1=new PaisControlador();
-//        pa1.insertarPais(p);
-}            
+//
+//         //TESTING DE LA CONEXIÓN
+        ConexionBDD prueb1=new ConexionBDD();
+       prueb1.conectar();    
+    }
 
+}
+    

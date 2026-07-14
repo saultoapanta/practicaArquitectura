@@ -1,23 +1,16 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package controlador;
 
-
-import com.mycompany.practicaarquitectura.modelo.Pais;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import javax.swing.JOptionPane;
-import controlador.ConexionBDD;
 import java.util.ArrayList;
 
-/**
- *
- * @author sjtoa
- */
+import javax.swing.JOptionPane;
+
+import com.mycompany.practicaarquitectura.modelo.Pais;
+
 public class paisControlador {
     //INSTANCIAR LA CONEXIÓN A LA BASE DE DATOS
     ConexionBDD conectar = new ConexionBDD();
@@ -50,8 +43,7 @@ public class paisControlador {
 
         } catch (SQLException e) {
             //CAPTURAR PARA DARLE UN TRATAMIENTO 
-            JOptionPane.showMessageDialog(null, 
-                    "Comuniquese con el Administrador para solicitar ayuda");
+            JOptionPane.showMessageDialog(null, "Comuniquese con el Administrador para solicitar ayuda");
             System.out.println("---------------" + e);
         }
         
@@ -66,7 +58,7 @@ public class paisControlador {
             
             
             while (res.next()) {
-                 String[] listaPaises = new String[3];
+                String[] listaPaises = new String[3];
                 listaPaises[0] = res.getInt("idPais") + "";
                 listaPaises[1] = res.getString("Nombre");
                 listaPaises[2] = res.getString("Capital");
@@ -82,10 +74,109 @@ public class paisControlador {
     }
 
 public void imprimirPaises() {
-    System.out.println(" ");
-    for (String[] pais : obtenerPaises()) {
-        System.out.println(" " + pais[1]);
-    }
     
+        for (String[] pais : obtenerPaises()) {
+        System.out.println(" " + pais[1]);        
+        }
+    }
+
+  public void actualizarPais() {
+    try {
+        ArrayList<String[]> registros = new ArrayList<>();
+        ejecutar = conectado.prepareCall("SELECT * FROM pais");
+        ResultSet res = ejecutar.executeQuery();
+        while (res.next()) {
+            String[] Apais = new String[3];
+            Apais[0] = res.getInt("idPais") + "";
+            Apais[1] = res.getString("Nombre");
+            Apais[2] = res.getString("Capital");
+            registros.add(Apais);
+        }
+        
+        Object[] opciones = new Object[registros.size()];
+        for (int i = 0; i < registros.size(); i++) {
+            opciones[i] = registros.get(i)[0] + " - " + registros.get(i)[1];
+        }
+
+        String seleccionado = (String) JOptionPane.showInputDialog(
+                null,
+                "Seleccione el país a actualizar:",
+                "ACTUALIZAR PAÍS",
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                opciones,
+                opciones[0]);
+
+        int idSeleccionado = Integer.parseInt(seleccionado.split(" - ")[0]);
+
+        String nombreActual = seleccionado.split(" - ")[1];
+        String nuevoNombre  = JOptionPane.showInputDialog("Ingrese el nuevo nombre:", nombreActual);
+        String nuevaCapital = JOptionPane.showInputDialog("Ingrese la nueva capital:");
+
+        try (PreparedStatement stmtUpdate = conectado.prepareStatement(
+                "UPDATE pais SET nombre = ?, capital = ? WHERE idPais = ?")) {
+            stmtUpdate.setString(1, nuevoNombre);
+            stmtUpdate.setString(2, nuevaCapital);
+            stmtUpdate.setInt(3, idSeleccionado);
+
+            int resultado = stmtUpdate.executeUpdate();
+            if (resultado > 0)
+                JOptionPane.showMessageDialog(null, "País actualizado con éxito.");
+            else
+                JOptionPane.showMessageDialog(null, "No se pudo actualizar el país.");
+        }
+
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(null, "Comuniquese con el Administrador para solicitar ayuda");
+        System.out.println("ACTUALIZAR ERROR: " + e);
+    }
 }
+  
+  public void inhabilitarPais() {
+    try {
+        
+        ArrayList<String[]> registros = new ArrayList<>();
+        String sentenciaSQL = "SELECT idPais, Nombre FROM pais";
+        ejecutar = conectado.prepareCall(sentenciaSQL);
+        ResultSet res = ejecutar.executeQuery();
+
+        while (res.next()) {
+            String[] Apais = new String[2];
+            Apais[0] = res.getInt("idPais") + "";
+            Apais[1] = res.getString("Nombre");
+            registros.add(Apais);
+        }
+
+        Object[] opciones = new Object[registros.size()];
+        for (int i = 0; i < registros.size(); i++) {
+            opciones[i] = registros.get(i)[0] + " - " + registros.get(i)[1];
+        }
+
+        String seleccionado = (String) JOptionPane.showInputDialog(
+                null,
+                "Seleccione el país a inhabilitar:",
+                "INHABILITAR PAÍS",
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                opciones,
+                opciones[0]);
+
+        int idSeleccionado = Integer.parseInt(seleccionado.split(" - ")[0]);
+
+        String sqlUpdate = "UPDATE pais SET estado = 'inactivo' WHERE idPais = ?";
+        try (PreparedStatement stmtUpdate = conectado.prepareStatement(sqlUpdate)) {
+            stmtUpdate.setInt(1, idSeleccionado);
+            int resultado = stmtUpdate.executeUpdate();
+
+            if (resultado > 0) {
+                JOptionPane.showMessageDialog(null, "País inhabilitado con éxito.");
+            } 
+        }
+
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(null, "Comuniquese con el Administrador para solicitar ayuda");
+        System.out.println("INHABILITAR ERROR: " + e);
+    }
 }
+   
+ }
