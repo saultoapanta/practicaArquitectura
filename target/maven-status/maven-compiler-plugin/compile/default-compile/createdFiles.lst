@@ -1,9 +1,12 @@
 com\mycompany\practicaarquitectura\modelo\Direccion.class
 com\mycompany\practicaarquitectura\modelo\Humano.class
+com\mycompany\practicaarquitectura\modelo\File.class
 controlador\paisControlador.class
 com\mycompany\practicaarquitectura\modelo\CedException.class
 controlador\ConexionBDD.class
 com\mycompany\practicaarquitectura\modelo\Persona.class
+com\mycompany\practicaarquitectura\modelo\PDF.class
 com\mycompany\practicaarquitectura\modelo\Estudiante.class
 com\mycompany\practicaarquitectura\modelo\Pais.class
+vista\PaisView.class
 vista\Main.class

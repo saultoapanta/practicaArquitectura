@@ -10,11 +10,11 @@ import controlador.paisControlador;
 import javax.swing.JOptionPane;
 
 public class Main {
-
+    
     public static void main(String[] args) { 
         //Objeto Pais
         //Pais p = new Pais();
-        paisControlador controlador = new paisControlador();
+        //paisControlador controlador = new paisControlador();
 //        p.setNombre(JOptionPane.showInputDialog("Ingrese el nombre del País"));
 //        p.setCapital(JOptionPane.showInputDialog("Ingrese el nombre de la capital"));
 //        controlador.insertarPais(p);
@@ -33,7 +33,7 @@ public class Main {
        //controlador.imprimirPaises();
         
         //actualizar pais
-        controlador.actualizarPais();
+       //controlador.actualizarPais();
         
         //inhabilitar pais
         //controlador.inhabilitarPais();
@@ -70,6 +70,42 @@ public class Main {
         ConexionBDD prueb1=new ConexionBDD();
        prueb1.conectar();    
     }
+    
+    
+    public static void crudPaises() {
+       paisControlador control = new paisControlador();
+       String[] opciones = {"Ingresar", "Eliminar", "Actualizar", "Ver", "Salir"};
+        Object seleccion = JOptionPane.showInputDialog(null,
+            "Seleccione una opcion", "Opciones",
+            JOptionPane.QUESTION_MESSAGE, null, opciones, "Mostrar");
+
+        if (seleccion == null) return;
+        
+       switch (seleccion.toString()) {
+            case "Ingresar":
+                Pais nuevo = new Pais();
+                nuevo.setNombre(JOptionPane.showInputDialog("Ingrese el nombre del pais"));
+                nuevo.setCapital(JOptionPane.showInputDialog("Ingrese la capital"));
+                control.insertarPais(nuevo);
+                break;
+            case "Eliminar":
+                int idE = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el ID del pais a eliminar"));
+                control.inhabilitarPais();
+                break;
+            case "Actualizar":
+                int idA = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el ID del pais a actualizar"));
+                String nomA = JOptionPane.showInputDialog("Ingrese el nuevo nombre");
+                String capA = JOptionPane.showInputDialog("Ingrese la nueva capital");
+                control.actualizarPais();
+                break;
+            case "Ver":
+                
+                break;
+            case "Salir":
+                break;
+        }
+    }
 
 }
+
     
