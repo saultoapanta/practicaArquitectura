@@ -1,10 +1,19 @@
 package com.mycompany.practicaarquitectura.modelo;
 
 public class Pais {
+    private int idPais;
     private String nombre;
     private String capital;
 
     public Pais() {
+    }
+
+    public int getIdPais() {
+        return idPais;
+    }
+
+    public void setIdPais(int idPais) {
+        this.idPais = idPais;
     }
 
     public String getNombre() {
@@ -23,11 +32,15 @@ public class Pais {
         this.capital = capital;
     }
 
+//    @Override
+//    public String toString() {
+//        return "---Pais---{" + "nombre=" + nombre + ", capital=" + capital + '}';
+//    }
+    
     @Override
     public String toString() {
-        return "---Pais---{" + "nombre=" + nombre + ", capital=" + capital + '}';
+        return this.getNombre();
     }
-
    
    
     

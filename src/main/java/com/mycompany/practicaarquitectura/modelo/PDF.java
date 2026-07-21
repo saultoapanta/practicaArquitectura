@@ -19,7 +19,7 @@ public class PDF {
         Document document = new Document();
 
         try {
-            PdfWriter.getInstance(document, new FileOutputStream("ListadePaises" + ".pdf"));
+            PdfWriter.getInstance(document, new FileOutputStream("ListadeDirecciones" + ".pdf"));
             document.open();
             // Establecer márgenes
             document.setMargins(50, 50, 50, 50);

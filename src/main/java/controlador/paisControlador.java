@@ -35,7 +35,7 @@ public class paisControlador {
                         "País Creado con éxito");
                 ejecutar.close();
             } else {
-                JOptionPane.showMessageDialog(null, 
+                JOptionPane.showMessageDialog(null,         
                         "El País no ha sido creado,"
                         + " revise que los datos ingresados sean correctos");
             }
@@ -52,16 +52,17 @@ public class paisControlador {
   public ArrayList<String[]> obtenerPaises() {
         ArrayList<String[]> lregistros = new ArrayList<>();
         try {
-            String sentenciaSQL = "select *from pais;";
+            String sentenciaSQL = "select idPais, Nombre, Capital, estado FROM pais WHERE estado = 'activo'";
             ejecutar = conectado.prepareCall(sentenciaSQL);
             ResultSet res = ejecutar.executeQuery();
             
             
             while (res.next()) {
-                String[] listaPaises = new String[3];
+                String[] listaPaises = new String[4];
                 listaPaises[0] = res.getInt("idPais") + "";
                 listaPaises[1] = res.getString("Nombre");
                 listaPaises[2] = res.getString("Capital");
+                listaPaises[3] = res.getString("estado");
                 lregistros.add(listaPaises);
             }
              ejecutar.close();
@@ -72,13 +73,13 @@ public class paisControlador {
         }
             return lregistros;
     }
-
-public void imprimirPaises() {
-    
-        for (String[] pais : obtenerPaises()) {
-        System.out.println(" " + pais[1]);        
-        }
-    }
+  
+//public void imprimirPaises() {
+//    
+//        for (String[] pais : obtenerPaises()) {
+//        //System.out.println(" " + pais[0]+pais[1]);        
+//        }
+//    }
 
   public void actualizarPais() {
     try {

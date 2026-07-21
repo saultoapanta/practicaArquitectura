@@ -1,11 +1,11 @@
 package vista;
 
+import com.mycompany.practicaarquitectura.modelo.Direccion;
 import com.mycompany.practicaarquitectura.modelo.Pais;
 import java.util.ArrayList;
-
 import javax.swing.JOptionPane;
-
 import controlador.ConexionBDD;
+import controlador.direccionControlador;
 import controlador.paisControlador;
 import javax.swing.JOptionPane;
 
@@ -14,7 +14,7 @@ public class Main {
     public static void main(String[] args) { 
         //Objeto Pais
         //Pais p = new Pais();
-        //paisControlador controlador = new paisControlador();
+        paisControlador controlador = new paisControlador();
 //        p.setNombre(JOptionPane.showInputDialog("Ingrese el nombre del País"));
 //        p.setCapital(JOptionPane.showInputDialog("Ingrese el nombre de la capital"));
 //        controlador.insertarPais(p);
@@ -69,43 +69,62 @@ public class Main {
 //         //TESTING DE LA CONEXIÓN
         ConexionBDD prueb1=new ConexionBDD();
        prueb1.conectar();    
-    }
     
     
-    public static void crudPaises() {
-       paisControlador control = new paisControlador();
-       String[] opciones = {"Ingresar", "Eliminar", "Actualizar", "Ver", "Salir"};
-        Object seleccion = JOptionPane.showInputDialog(null,
-            "Seleccione una opcion", "Opciones",
-            JOptionPane.QUESTION_MESSAGE, null, opciones, "Mostrar");
-
-        if (seleccion == null) return;
-        
-       switch (seleccion.toString()) {
-            case "Ingresar":
-                Pais nuevo = new Pais();
-                nuevo.setNombre(JOptionPane.showInputDialog("Ingrese el nombre del pais"));
-                nuevo.setCapital(JOptionPane.showInputDialog("Ingrese la capital"));
-                control.insertarPais(nuevo);
-                break;
-            case "Eliminar":
-                int idE = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el ID del pais a eliminar"));
-                control.inhabilitarPais();
-                break;
-            case "Actualizar":
-                int idA = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el ID del pais a actualizar"));
-                String nomA = JOptionPane.showInputDialog("Ingrese el nuevo nombre");
-                String capA = JOptionPane.showInputDialog("Ingrese la nueva capital");
-                control.actualizarPais();
-                break;
-            case "Ver":
-                
-                break;
-            case "Salir":
-                break;
+    Pais paisSeleccionado = seleccionarPais(controlador);
+        if (paisSeleccionado == null) {
+            JOptionPane.showMessageDialog(null, "No se puede continuar sin un país");
+            return;
         }
-    }
-
-}
-
+        
+    Direccion d = new Direccion();
+    direccionControlador control = new direccionControlador();
+    d.setCalle(JOptionPane.showInputDialog(null, "ingrese su calle "));
+    d.setCiudad(JOptionPane.showInputDialog(null, "ingrese su ciudad "));
+    d.setCoDpostal(Integer.parseInt(JOptionPane.showInputDialog(null, "ingrese el codigo postal ")));
+    d.setPais(paisSeleccionado);
+    control.insertarDireccion(d);  
     
+    }
+    private static Pais seleccionarPais(paisControlador controlador) {
+        ArrayList<String[]> lista = controlador.obtenerPaises();
+ 
+        if (lista == null || lista.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "No hay países registrados");
+            return null;
+        }
+ 
+        Object[] opciones = new Object[lista.size()];
+        for (int i = 0; i < lista.size(); i++) {
+            opciones[i] = lista.get(i)[1]; // nombre del país
+        }
+ 
+        String nombreSeleccionado = (String) JOptionPane.showInputDialog(
+                null,
+                "Escoja su país",
+                "PAÍSES",
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                opciones,
+                opciones[0]
+        );
+ 
+        if (nombreSeleccionado == null) {
+            JOptionPane.showMessageDialog(null, "Debe seleccionar un país");
+            return seleccionarPais(controlador); // vuelve a preguntar
+        }
+ 
+        for (String[] fila : lista) {
+            if (fila[1].equals(nombreSeleccionado)) {
+                Pais p = new Pais();
+                p.setIdPais(Integer.parseInt(fila[0]));
+                p.setNombre(fila[1]);
+                p.setCapital(fila[2]);
+                return p;
+            }
+        }
+ 
+        return null;
+    
+    }
+}  

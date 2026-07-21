@@ -45,6 +45,7 @@ public class PaisView extends javax.swing.JFrame {
         btnInhabilitar = new javax.swing.JButton();
         bntLeer = new javax.swing.JButton();
         lblEmogi = new javax.swing.JLabel();
+        txtVolver = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -65,7 +66,7 @@ public class PaisView extends javax.swing.JFrame {
         btnCreate.setText("CREAR");
         btnCreate.addActionListener(this::btnCreateActionPerformed);
 
-        btnPDF.setBackground(new java.awt.Color(255, 102, 102));
+        btnPDF.setBackground(new java.awt.Color(255, 255, 204));
         btnPDF.setText("PDF");
         btnPDF.addActionListener(this::btnPDFActionPerformed);
 
@@ -81,15 +82,18 @@ public class PaisView extends javax.swing.JFrame {
         lblEmogi.setFont(new java.awt.Font("Segoe UI Emoji", 0, 14)); // NOI18N
         lblEmogi.setText("🌎");
 
+        txtVolver.setText("volver");
+        txtVolver.addActionListener(this::txtVolverActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addGap(56, 56, 56)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(56, 56, 56)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(lblNombre)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -99,23 +103,24 @@ public class PaisView extends javax.swing.JFrame {
                                         .addComponent(lblEmogi, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                         .addComponent(ldblTitulo)
-                                        .addGap(4, 4, 4))))
+                                        .addGap(4, 4, 4)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
+                                .addComponent(btnCreate))
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(lblCapital)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtCapital, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnCreate))
+                                .addComponent(txtCapital, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(btnUpdate)))
+                        .addGap(0, 30, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(24, 24, 24)
                         .addComponent(btnPDF)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(bntLeer)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnUpdate)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnInhabilitar)))
-                .addContainerGap(26, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(bntLeer)
+                            .addComponent(btnInhabilitar)
+                            .addComponent(txtVolver))))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -124,29 +129,29 @@ public class PaisView extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(ldblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblEmogi, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(22, 22, 22)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblNombre)
+                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCreate))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnCreate)
-                        .addGap(39, 39, 39)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(btnUpdate)
-                            .addComponent(btnInhabilitar))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(22, 22, 22)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(lblNombre)
-                            .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnUpdate)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnInhabilitar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(bntLeer))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(25, 25, 25)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(lblCapital)
                             .addComponent(txtCapital, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(bntLeer)
-                            .addComponent(btnPDF))
-                        .addContainerGap(40, Short.MAX_VALUE))))
+                        .addComponent(btnPDF)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(txtVolver)
+                .addContainerGap(24, Short.MAX_VALUE))
         );
 
         pack();
@@ -176,10 +181,10 @@ public class PaisView extends javax.swing.JFrame {
 
         StringBuilder reporte = new StringBuilder();
         reporte.append("LISTA DE PAÍSES\n\n");
-        reporte.append("----- ID ------|--------- NOMBRE -----------|--------- CAPITAL -----------|----------ESTADO---------\n");
+        reporte.append("---- ID ----|------ NOMBRE ------|------ CAPITAL -------|------- ESTADO -------\n");
 
         for (String[] pais : listaPaises) {
-            reporte.append(String.format("%-6s| %-18s| %-18s| %s\n",
+            reporte.append(String.format("%-5s| %-20s| %-20s| %s\n",
                     pais[0], pais[1], pais[2], pais[3]));
         }
 
@@ -201,6 +206,7 @@ public class PaisView extends javax.swing.JFrame {
 
     private void bntLeerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntLeerActionPerformed
         // TODO add your handling code here:  
+        
         paisControlador pc = new paisControlador();
         ArrayList<String[]> lista = pc.obtenerPaises();
 
@@ -211,8 +217,19 @@ public class PaisView extends javax.swing.JFrame {
             .append("\nPaís: ").append(pais[1])
             .append("  |  Capital: ").append(pais[2]);
         }
-        JOptionPane.showMessageDialog(null, sb.toString(), "PAÍSES REGISTRADOS", JOptionPane.INFORMATION_MESSAGE);
+        
+        this.setVisible(false);
+        JOptionPane.showMessageDialog(null, sb.toString(), "PAÍSES REGISTRADOS", JOptionPane.QUESTION_MESSAGE);
+        
+        this.setVisible(true);
+       
     }//GEN-LAST:event_bntLeerActionPerformed
+
+    private void txtVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtVolverActionPerformed
+        // TODO add your handling code here:
+        this.dispose();         // cierra ventana actal 
+        new General().setVisible(true);     // reabre el menu general
+    }//GEN-LAST:event_txtVolverActionPerformed
 
     /**
      * @param args the command line arguments
@@ -251,5 +268,6 @@ public class PaisView extends javax.swing.JFrame {
     private javax.swing.JLabel ldblTitulo;
     private javax.swing.JTextField txtCapital;
     private javax.swing.JTextField txtNombre;
+    private javax.swing.JButton txtVolver;
     // End of variables declaration//GEN-END:variables
 }
